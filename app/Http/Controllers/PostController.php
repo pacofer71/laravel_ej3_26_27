@@ -12,7 +12,8 @@ class PostController extends Controller
      */
     public function index()
     {
-        //
+            $posts=Post::orderBy('id', 'desc')->get();
+            return view('posts.inicio', compact('posts'));
     }
 
     /**

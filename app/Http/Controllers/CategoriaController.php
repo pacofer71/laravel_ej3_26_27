@@ -41,7 +41,7 @@ class CategoriaController extends Controller
      */
     public function edit(Categoria $categoria)
     {
-        //
+        return view('categorias.editar', compact('categoria'));
     }
 
     /**
@@ -49,7 +49,10 @@ class CategoriaController extends Controller
      */
     public function update(Request $request, Categoria $categoria)
     {
-        //
+        $request->validate(self::rules($categoria->id));
+        $categoria->update($request->all());
+        return redirect()->route('categorias.index')->with('mensaje', 'Categoria Editada');
+
     }
 
     /**

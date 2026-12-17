@@ -78,7 +78,7 @@
                                 <form action="{{ route('categorias.destroy', $item) }}" method="POST">
                                     @csrf
                                     @method('DELETE')
-                                    <a href="editar.php?id=1" title="Editar" class="text-blue-600 hover:text-blue-800">
+                                    <a href="{{ route('categorias.edit', $item) }}" title="Editar" class="text-blue-600 hover:text-blue-800">
                                         <i class="fa-solid fa-pen-to-square text-lg"></i>
                                     </a>
 
@@ -98,4 +98,7 @@
         </table>
 
     </div>
+@endsection
+@section('alertas')
+<x-mensajes />
 @endsection
