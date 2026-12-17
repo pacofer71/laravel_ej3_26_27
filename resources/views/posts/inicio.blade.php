@@ -7,13 +7,13 @@
 @endsection
 @section('contenido')
     <!-- Cabecera -->
-    <div class="w-1/3 mx-auto">
+    <div class="w-1/2 mx-auto">
         <div class="flex justify-between items-center mb-6">
             <h2 class="text-xl font-bold text-gray-700">
                 Publicaciones
             </h2>
 
-            <a href="crear.php" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition">
+            <a href="{{ route('posts.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition">
                 <i class="fa-solid fa-plus mr-1"></i>
                 Crear Post
             </a>

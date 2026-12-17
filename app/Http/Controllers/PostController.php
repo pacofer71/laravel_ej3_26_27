@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Categoria;
 use App\Models\Post;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,7 @@ class PostController extends Controller
      */
     public function index()
     {
-            $posts=Post::orderBy('id', 'desc')->get();
+            $posts=Post::with('categoria')->orderBy('id', 'desc')->get();
             return view('posts.inicio', compact('posts'));
     }
 
@@ -21,7 +22,9 @@ class PostController extends Controller
      */
     public function create()
     {
-        //
+        $categorias=Categoria::select('id', 'nombre')->orderBy('nombre')->get();
+        return view('posts.crear', compact('categorias'));
+
     }
 
     /**
@@ -29,7 +32,10 @@ class PostController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $datos=$request->validate(self::rules());
+        $datos['imagen']=$request->imagen?->store('imagenes') ?? '/imagenes/noimage.jpg';
+        Post::create($datos);
+        return redirect()->route('posts.index')->with('mensaje', 'Se guardó el Post');
     }
 
     /**
@@ -62,5 +68,15 @@ class PostController extends Controller
     public function destroy(Post $post)
     {
         //
+    }
+
+    private static function rules(?int $id=null): array{
+        return [
+            'titulo'=>['required', 'string', 'min:3', 'max:60', 'unique:posts,titulo,'.$id],
+            'contenido'=>['required', 'string', 'min:10', 'max:250'],
+            'estado'=>['required', 'in:Publicado,Borrador'],
+            'imagen'=>['nullable', 'image', 'max:2048'],
+            'categoria_id'=>['required', 'exists:categorias,id']
+        ];
     }
 }
