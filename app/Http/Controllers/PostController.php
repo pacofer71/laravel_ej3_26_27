@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Categoria;
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
@@ -51,7 +52,8 @@ class PostController extends Controller
      */
     public function edit(Post $post)
     {
-        //
+        $categorias=Categoria::select('nombre', 'id')->orderBy('nombre')->get();
+        return view('posts.editar', compact('post', 'categorias'));
     }
 
     /**
@@ -59,7 +61,18 @@ class PostController extends Controller
      */
     public function update(Request $request, Post $post)
     {
-        //
+        $datos=$request->validate(self::rules($post->id));
+        if($request->imagen){
+            // se ha subido una imagen
+            $datos['imagen']=$request->imagen->store('imagenes');
+            if(basename($post->imagen)!='noimage.jpg'){
+                Storage::delete($post->imagen);
+            }
+        }
+        $post->update($datos);
+        return redirect()->route('posts.index')->with('mensaje', 'Post modificado');
+
+
     }
 
     /**
@@ -67,7 +80,20 @@ class PostController extends Controller
      */
     public function destroy(Post $post)
     {
-        //
+        $imagen=$post->imagen;
+        $post->delete();
+        if(basename($imagen)!='noimage.jpg'){
+            Storage::delete($imagen);
+        }
+        return redirect()->route('posts.index')->with('mensaje', 'Se eliminó el Post');
+
+    }
+
+    // Metodo para cambiar estado de un post
+    public function cambiarEstado(Post $post){
+        $estado=$post->estado=='Publicado' ? 'Borrador' : 'Publicado';
+        $post->update(['estado'=>$estado]);
+        return redirect()->route('posts.index');
     }
 
     private static function rules(?int $id=null): array{

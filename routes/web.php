@@ -10,3 +10,4 @@ Route::get('/', function () {
 });
 Route::resource('posts', PostController::class);
 Route::resource('categorias', CategoriaController::class)->except('show');
+Route::patch('posts1/{post}', [PostController::class, 'cambiarEstado'])->name('posts.cambiarestado');
